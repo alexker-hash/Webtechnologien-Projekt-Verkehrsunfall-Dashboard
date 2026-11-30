@@ -1,7 +1,15 @@
 let markerLayer = null;  // global definierter Layer
+let map = null;
+const testUnfall = {
+    XGCSWGS84: 8.27,
+    YGCSWGS84: 49.99
+};
+
 function initMap() {
+    // Leaflet erwartet [Breitengrad (Y), Längengrad (X)].
+    const testPosition = [testUnfall.YGCSWGS84, testUnfall.XGCSWGS84];
     map = L.map('Map', {
-        center: [50, 8],
+        center: testPosition,
         zoom: 14
     });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -11,6 +19,10 @@ function initMap() {
     markerLayer = L.layerGroup().addTo(map);  // global definierter Layer
 
     initMarkers();
+    const testMarker = L.marker(testPosition, { icon: yellowMarker })
+        .bindPopup('<b>Beispielunfall</b><br>49,99° nördliche Breite<br>8,27° östliche Länge')
+        .addTo(markerLayer);
+    features.push(testMarker);
     return map;
 }
 var blueMarker;
