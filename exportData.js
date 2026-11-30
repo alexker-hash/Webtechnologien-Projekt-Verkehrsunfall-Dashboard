@@ -1,7 +1,14 @@
 document.getElementById("uploadForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const fileInput = document.getElementById("fileInput");
-    if (fileInput.files.length === 0) return;
+    const status = document.getElementById("uploadStatus");
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    if (fileInput.files.length === 0) {
+        status.textContent = 'Bitte eine CSV-Datei auswählen.';
+        return;
+    }
+    status.textContent = 'Datei wird hochgeladen und importiert …';
+    button.disabled = true;
     const formData = new FormData();
     formData.append('csv_datei',fileInput.files[0]);
     try { const response = await fetch('export.php', {
@@ -9,8 +16,15 @@ document.getElementById("uploadForm").addEventListener("submit", async (event) =
         body: formData
     });
     const result = await response.text();
-    console.log(result);
-    } catch (error) { console.error('Error:', error); }
+    status.textContent = response.ok
+        ? (result.trim() || 'Der Server hat keine Rückmeldung zum Import geliefert.')
+        : 'Import fehlgeschlagen. Möglicherweise wurden bereits Datensätze gespeichert. ' + result;
+    } catch (error) {
+        status.textContent = 'Keine Rückmeldung vom Server erhalten. Bitte vor einem erneuten Import prüfen, ob Datensätze gespeichert wurden.';
+        console.error('Error:', error);
+    } finally {
+        button.disabled = false;
+    }
 
 });
 
