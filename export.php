@@ -1,5 +1,5 @@
 <?php
-$verbindung = new mysqli("localhost", "root", "", "test");
+$verbindung = new mysqli("localhost", "root", "", "unfalldaten");
 if ($verbindung->connect_error) {
     die(json_encode(["error" => "Datenbankverbindung fehlgeschlagen: " . $verbindung->connect_error]));
 }
@@ -14,20 +14,19 @@ if (($handle = fopen($tmpName, 'r')) !== false) {
     fgetcsv($handle, 1000, ';');
 
     // SQL-Befehl vorbereiten (schützt vor SQL-Injection)
-    $stmt = $verbindung->prepare("INSERT INTO ");
+    $stmt = $verbindung->prepare("INSERT INTO Unfalldaten (FID, OBJECTID, ULAND, UREGBEZ, UKREIS, UGEMEINDE, UJAHR, UMONAT, USTUNDE, UWOCHENTAG, UKATEGORIE, UART, UTYP1, ULICHTVERH, IstStrasse, IstRad, IstPKW, IstFuss, IstKrad, IstGkfz, IstSonstige, LINREFX, LINREFY, XGCSWGS84, YGCSWGS84) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?); ");
 
     $zeilenImportiert = 0;
 
     // Alle weiteren Zeilen durchlaufen (Trennzeichen ';' ggf. auf ',' ändern)
     while (($daten = fgetcsv($handle, 1000, ';')) !== false) {
         // Leere Zeilen überspringen
-        if (count($daten) < 2) continue;
+        if (count($daten) !== 25) continue;
 
-        $stmt->execute([
-            ':name'  => trim($daten),
-            ':email' => trim($daten)
-        ]);
-        $zeilenImportiert++;
+    $werte = array_map('trim', $daten);
+    $stmt->bind_param(str_repeat('s', 25), ...$werte);
+    $stmt->execute();
+    $zeilenImportiert++;
     }
 
     fclose($handle);

@@ -1,6 +1,6 @@
 let markerLayer = null;  // global definierter Layer
 function initMap() {
-    map = L.map('mymap', {
+    map = L.map('Map', {
         center: [50, 8],
         zoom: 14
     });
