@@ -19,10 +19,7 @@ function initMap() {
         markerLayer = new L.MarkerClusterGroup().addTo(map);
 
     initMarkers();
-    const testMarker = L.marker(testPosition, { icon: yellowMarker })
-        .bindPopup('<b>Beispielunfall</b><br>49,99° nördliche Breite<br>8,27° östliche Länge')
-        .addTo(markerLayer);
-    features.push(testMarker);
+    
     return map;
 }
 var blueMarker;
