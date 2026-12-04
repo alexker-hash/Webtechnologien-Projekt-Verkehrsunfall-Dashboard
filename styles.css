@@ -55,3 +55,46 @@
 #diagrammFilterSteuerung{
     margin-top: 10px;
 }
+.hauptbereich {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.dashboard {
+    display: grid;
+    grid-template-columns: 530px 730px;
+    gap: 20px;
+    align-items: start;
+    padding: 10px;
+}
+.statistik-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+#Filter {
+    border: 2px solid black;
+    width: auto;
+    padding: 10px;
+}
+#Filter h3 {
+    margin: 0;
+}
+#Statistics {
+    width: auto;
+    margin: 0;
+}
+#uploadForm {
+    margin-top: 5px;
+}
+#SQL-Tabelle {
+    width: auto;
+    margin: 0;
+}
+#StatistikenDiagramme {
+    width: auto;
+    margin: 0;
+}
+#Map {
+    margin: 0;
+}
