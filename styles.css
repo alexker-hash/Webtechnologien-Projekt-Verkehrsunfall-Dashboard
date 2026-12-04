@@ -85,7 +85,8 @@
     margin: 0;
 }
 #uploadForm {
-    margin-top: 5px;
+    
+    margin-top: auto;
 }
 #SQL-Tabelle {
     width: auto;

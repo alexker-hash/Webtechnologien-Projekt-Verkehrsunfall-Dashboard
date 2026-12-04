@@ -4,7 +4,7 @@ let map = null;
 
 function initMap() {
     // Leaflet erwartet [Breitengrad (Y), Längengrad (X)].
-    const testPosition = [testUnfall.YGCSWGS84, testUnfall.XGCSWGS84];
+    
     map = L.map('Map', {
         center: testPosition,
         zoom: 14
