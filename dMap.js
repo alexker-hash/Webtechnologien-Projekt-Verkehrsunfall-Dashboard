@@ -6,8 +6,8 @@ function initMap() {
     // Leaflet erwartet [Breitengrad (Y), Längengrad (X)].
     
     map = L.map('Map', {
-        center: testPosition,
-        zoom: 14
+        center: [49.9929, 8.2473], 
+        zoom: 12
     });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
