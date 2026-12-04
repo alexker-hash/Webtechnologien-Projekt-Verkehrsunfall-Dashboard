@@ -1,7 +1,7 @@
 #Map{
     border: 5px solid black;
-    width: 500px;
-    height: 400px;
+    width: 85%;
+    height: 300px;
     padding: 10px;
     margin-top: 20px;
     align-self: right;
@@ -9,10 +9,11 @@
 }
 #Statistics{
     border: 5px solid black;
-    width: 300px;
-    height: 400px;
+    width: 200px;
+    height: 300px;
     padding: 10px;
     margin-top: 20px;
+    align-self:right
 }
 #SQL-Tabelle{
     border: 5px solid black;
@@ -98,4 +99,9 @@
 }
 #Map {
     margin: 0;
+}
+.statistik-container {
+    width: 15%;
+    height: 300px;
+    margin: 5px;
 }

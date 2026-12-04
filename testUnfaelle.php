@@ -5,7 +5,7 @@ $verbindung = require __DIR__ . '/db.inc.php';
 header('Content-Type: application/json; charset=utf-8');
 
 try {
-    $ergebnis = $verbindung->query('SELECT * FROM Unfalldaten ORDER BY FID LIMIT 10');
+    $ergebnis = $verbindung->query('SELECT * FROM Unfalldaten ORDER BY FID LIMIT 50');
     $unfaelle = $ergebnis->fetch_all(MYSQLI_ASSOC);
 
     echo json_encode(

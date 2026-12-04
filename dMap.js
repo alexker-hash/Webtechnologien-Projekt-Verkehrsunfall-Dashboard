@@ -90,7 +90,7 @@ function showMarker(ergebnis, map) {
     ).addTo(markerLayer);
 
     features.push(marker);
-    fitBounds();
+    // Den aktuellen Kartenausschnitt beim Hinzufügen von Markern beibehalten.
 }
 async function loadTestMarker() {
     try {
