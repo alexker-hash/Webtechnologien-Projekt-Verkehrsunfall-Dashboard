@@ -16,7 +16,7 @@ function initMap() {
         maxZoom: 18,
         attribution: '© OpenStreetMap contributors'
     }).addTo(map);
-    markerLayer = L.layerGroup().addTo(map);  // global definierter Layer
+        markerLayer = new L.MarkerClusterGroup().addTo(map);
 
     initMarkers();
     const testMarker = L.marker(testPosition, { icon: yellowMarker })
@@ -65,59 +65,54 @@ function initMarkers() {
     });
 
 }
-function showDashMarker(myData, map) {
+async function fitBounds() {
+    if (!map || !markerLayer) return;
 
-    console.log("jetzt in showDashMarker");
-
-    var markerType = yellowMarker; // Default
-
-    if (myData.dringlichkeit > 2) markerType = greenMarker;
-    if (myData.dringlichkeit < 2) markerType = redMarker;
-
-
-
-    var marker = new L.marker([myData.latitude, myData.longitude], {
-        clickable: true,
-        icon: markerType
-    }).bindPopup(
-        // TODO: Hier die richtigen Feldnamen aus der Datenbank einfügen
-        '<p><b>' + myData.name + '</b><br>' +
-        'Kategorie: ' + myData.kategorie + '<br>' +
-        'Dringlichkeit: ' + myData.dringlichkeit + '<br>' +
-        'Beschreibung: ' + myData.beschreibung + '</p>'
-    ).addTo(markerLayer);
-
-    features.push(marker);
-
-
-}
-function fitBounds() {
-    if (map) {
-        let group = new L.featureGroup(features);
-        map.fitBounds(group.getBounds());
+    // Der Cluster-Layer enthält alle aktuell hinzugefügten Marker.
+    const bounds = markerLayer.getBounds();
+    if (bounds.isValid()) {
+        map.fitBounds(bounds);
     }
-
 }
-function showMarker(myData, map) {
+function showMarker(ergebnis, map) {
 
-    ;
+    
 
     var markerType = yellowMarker; // Default
 // TODO: Hier die richtigen Feldnamen aus der Datenbank einfügen
-    if (myData.dringlichkeit > 2) markerType = greenMarker;
-    if (myData.dringlichkeit < 2) markerType = redMarker;
+    if (ergebnis.markerFarbe === 'greenMarker') markerType = greenMarker;
+    if (ergebnis.markerFarbe === 'redMarker') markerType = redMarker;
+    if (ergebnis.markerFarbe === 'yellowMarker') markerType = yellowMarker;
 
-    var marker = new L.marker([myData.latitude, myData.longitude], {
+    var marker = new L.marker([ergebnis.latitude, ergebnis.longitude], {
         clickable: true,
         icon: markerType
     }).bindPopup(
         // TODO: Hier die richtigen Feldnamen aus der Datenbank einfügen
-        '<p><b>' + myData.kundename + '</b><br>' +
-        'Kategorie: ' + myData.kategorie + '<br>' +
-        'Dringlichkeit: ' + myData.dringlichkeit + '<br>' +
-        'Beschreibung: ' + myData.problembeschreibung + '</p>'
+        '<p><b>Unfall:</b><br>' +
+        'Kategorie: ' + ergebnis.UKATEGORIE + '<br>' +
+        'Unfallart: ' + ergebnis.UART + '<br>' +
+        'Unfalltyp: ' + ergebnis.UTYP1 + '</p>'
     ).addTo(markerLayer);
 
     features.push(marker);
     fitBounds();
+}
+async function loadTestMarker() {
+    try {
+        const response = await fetch('testUnfaelle.php');
+        if (!response.ok) {
+            throw new Error('Testunfälle konnten nicht geladen werden.');
+        }
+
+        const unfaelle = await response.json();
+        for (const unfall of unfaelle) {
+            const ergebnis = ordneUnfallwerteZu(unfall);
+            if (ergebnis.latitude !== null && ergebnis.longitude !== null) {
+                showMarker(ergebnis, map);
+            }
+        }
+    } catch (error) {
+        console.error('Fehler beim Laden der Testunfälle:', error);
+    }
 }
