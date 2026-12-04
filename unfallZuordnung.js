@@ -1,10 +1,8 @@
-// Wandelt die Codes eines Unfalls um; das ursprüngliche Objekt bleibt unverändert.
-// Unterstützt Zahlen und CSV-Zeichenketten wie 1 und "1".
-// Unbekannte Beteiligung: null; unbekannte Textwerte: "Unbekannt".
+
 function ordneUnfallwerteZu(unfall = {}) {
     const ergebnis = {};
-    // WGS84: Y ist der Breitengrad, X ist der Längengrad.
-    // CSV-Werte dürfen einen Punkt oder ein Komma als Dezimalzeichen enthalten.
+    const kategorie = String(unfall.UKATEGORIE).trim();
+      
     const latitude = String(unfall.YGCSWGS84 ?? '').trim().replace(',', '.');
     const longitude = String(unfall.XGCSWGS84 ?? '').trim().replace(',', '.');
     ergebnis.latitude = latitude !== '' && Number.isFinite(Number(latitude))
@@ -12,18 +10,16 @@ function ordneUnfallwerteZu(unfall = {}) {
     ergebnis.longitude = longitude !== '' && Number.isFinite(Number(longitude))
         ? Number(longitude) : null;
 
-    const kategorie = String(unfall.UKATEGORIE).trim();
-
     // Die Farben sind eine Darstellungsentscheidung für unser Dashboard.
     if (kategorie === '1') {
         ergebnis.UKATEGORIE = 'Unfall mit Getöteten';
-        ergebnis.markerFarbe = 'red';
+        ergebnis.markerFarbe = 'redMarker';
     } else if (kategorie === '2') {
         ergebnis.UKATEGORIE = 'Unfall mit Schwerverletzten';
-        ergebnis.markerFarbe = 'orange';
+        ergebnis.markerFarbe = 'yellowMarker';
     } else if (kategorie === '3') {
         ergebnis.UKATEGORIE = 'Unfall mit Leichtverletzten';
-        ergebnis.markerFarbe = 'yellow';
+        ergebnis.markerFarbe = 'greenMarker';
     } else {
         ergebnis.UKATEGORIE = 'Unbekannt';
         ergebnis.markerFarbe = 'gray';
