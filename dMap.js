@@ -1,9 +1,6 @@
 let markerLayer = null;  // global definierter Layer
 let map = null;
-const testUnfall = {
-    XGCSWGS84: 8.27,
-    YGCSWGS84: 49.99
-};
+
 
 function initMap() {
     // Leaflet erwartet [Breitengrad (Y), Längengrad (X)].
