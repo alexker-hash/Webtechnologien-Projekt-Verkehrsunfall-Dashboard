@@ -27,7 +27,193 @@
     
     <div class="dashboard">
     <div class="statistik-container">
-        <div id="Filter"><h3>Filter</h3></div>
+        <div class="filter">
+            <details>
+            <summary>Filter</summary>
+            <div class="submenu">
+                <details>
+                    <summary>Zeit</summary>
+                    <div class="submenu">
+                        <details>
+                        <summary>Jahr</summary>
+                        <div class="submenu">
+                            <label class="checkbox-row"><input type="checkbox" id="alles_jahre">Alle Jahre</label>
+                            <label class="checkbox-row"><input type="checkbox" id="2016_jahre">2016</label>
+                            <label class="checkbox-row"><input type="checkbox" id="2017_jahre">2017</label>
+                            <label class="checkbox-row"><input type="checkbox" id="2018_jahre">2018</label>
+                            <label class="checkbox-row"><input type="checkbox" id="2019_jahre">2019</label>
+                            <label class="checkbox-row"><input type="checkbox" id="2020_jahre">2020</label>
+                            <label class="checkbox-row"><input type="checkbox" id="2021_jahre">2021</label>
+                            <label class="checkbox-row"><input type="checkbox" id="2022_jahre">2022</label>
+                        </div>
+                        </details>
+                        <details>
+                        <summary>Monat</summary>
+                        <div class="submenu">
+                            <label class="checkbox-row"><input type="checkbox" id="alle_monate">Alle Monate</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_01">Januar</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_02">Februar</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_03">März</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_04">April</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_05">Mai</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_06">Juni</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_07">Juli</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_08">August</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_09">September</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_10">Oktober</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_11">November</label>
+                            <label class="checkbox-row"><input type="checkbox" id="monat_12">Dezember</label>
+                        </div>
+                        </details>
+                        <details>
+                        <summary>Stunde</summary>
+                        <div class="submenu">
+                            <label class="checkbox-row"><input type="checkbox" id="alle_stunden">Alle Stunden</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_00">00:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_01">01:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_02">02:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_03">03:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_04">04:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_05">05:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_06">06:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_07">07:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_08">08:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_09">09:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_10">10:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_11">11:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_12">12:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_13">13:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_14">14:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_15">15:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_16">16:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_17">17:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_18">18:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_19">19:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_20">20:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_21">21:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_22">22:00 Uhr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="stunde_23">23:00 Uhr</label>
+                        </div>
+                        </details>
+                        <details>
+                        <summary>Wochentag</summary>
+                        <div class="submenu">
+                            <label class="checkbox-row"><input type="checkbox" id="montag_wochentag">Montag</label>
+                            <label class="checkbox-row"><input type="checkbox" id="dienstag_wochentag">Dienstag</label>
+                            <label class="checkbox-row"><input type="checkbox" id="mittwoch_wochentag">Mittwoch</label>
+                            <label class="checkbox-row"><input type="checkbox" id="donnerstag_wochentag">Donnerstag</label>
+                            <label class="checkbox-row"><input type="checkbox" id="freitag_wochentag">Freitag</label>
+                            <label class="checkbox-row"><input type="checkbox" id="samstag_wochentag">Samstag</label>
+                            <label class="checkbox-row"><input type="checkbox" id="sonntag_wochentag">Sonntag</label>
+                        </div>
+                        </details>
+                    </div>
+                    </details>
+                    <details>
+                    <summary>Unfallkategorie / Unfallschwere</summary>
+                    <div class="submenu">
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_alle">Alle Unfallkategorien</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_1"> Unfall mit Getöteten</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_2"> Unfall mit Schwerverletzten</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_3"> Unfall mit Leichtverletzten</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_4"> Schwerwiegender Unfall mit Sachschaden</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_5"> Sonstiger Sachschadensunfall</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_6"> Sachschadensunfall unter Alkohol- oder Drogeneinfluss</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_7"> Sachschadensunfall mit Unfallflucht</label>
+                    </div>
+                    </details>
+                    <details>
+                    <summary>Unfallart/und -typ</summary>
+                    <div class="submenu">
+                        <details>
+                        <summary>Unfalltyp</summary>
+                            <div class="submenu">
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_alle">Alle Unfalltypen</label>
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_1"> Fahrunfall</label>
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_2"> Abbiegeunfall</label>
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_3"> Einbiegen-/Kreuzen-Unfall</label>
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_4"> Überschreiten-Unfall</label>
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_5"> Unfall durch ruhenden Verkehr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_6"> Unfall im Längsverkehr</label>
+                            <label class="checkbox-row"><input type="checkbox" id="utyp_7"> Sonstiger Unfall</label>
+                            </div>
+                        </details>
+                        <details>
+                        <summary>Unfallart</summary>
+                            <div class="submenu">
+                            <label class="checkbox-row"><input type="checkbox" id="uart_alle">Alle Unfallarten</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_1"> Zusammenstoß mit anfahrendem, anhaltendem oder ruhendem Fahrzeug</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_2"> Zusammenstoß mit vorausfahrendem oder wartendem Fahrzeug</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_3"> Zusammenstoß mit seitlich in gleicher Richtung fahrendem Fahrzeug</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_4"> Zusammenstoß mit entgegenkommendem Fahrzeug</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_5"> Zusammenstoß mit einbiegendem oder kreuzendem Fahrzeug</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_6"> Zusammenstoß zwischen Fahrzeug und Fußgänger</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_7"> Aufprall auf ein Hindernis auf der Fahrbahn</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_8"> Abkommen von der Fahrbahn nach rechts</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_9"> Abkommen von der Fahrbahn nach links</label>
+                            <label class="checkbox-row"><input type="checkbox" id="uart_10"> Unfall anderer Art</label>
+                            </div>
+                        </details>
+                    </div>  
+                    </details>
+                    <details>
+                    <summary>Beteiligte Verkehrsart</summary>
+                    <div class="submenu">
+                        <label class="checkbox-row">
+                        <input type="checkbox" id="verkehrsart_strasse">
+                        Straße
+                        </label>
+                        <label class="checkbox-row">
+                        <input type="checkbox" id="verkehrsart_pkw">
+                        PKW
+                        </label>
+                        <label class="checkbox-row">
+                        <input type="checkbox" id="verkehrsart_fahrrad">
+                        Fahrrad
+                        </label>
+                        <label class="checkbox-row">
+                        <input type="checkbox" id="verkehrsart_kraftrad">
+                        Kraftrad
+                        </label>
+                        <label class="checkbox-row">
+                        <input type="checkbox" id="verkehrsart_fussganger">
+                        Fußgänger
+                        </label>
+                        <label class="checkbox-row">
+                        <input type="checkbox" id="verkehrsart_gueterkraftfahrzeug">
+                        Güterkraftfahrzeug
+                        </label>
+                        <label class="checkbox-row">
+                        <input type="checkbox" id="verkehrsart_sonstiges">
+                        Sonstige Beteiligung
+                        </label>
+                    </div>
+                    </details>
+                    <details>
+                    <summary>Bundesland</summary> <!-- Er wollte noch eine Zusatzkategorie -->
+                    <div class="submenu">
+                        <label class="checkbox-row"><input type="checkbox" id="uland_alle">Alle Bundesländer</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_01"> Schleswig-Holstein</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_02"> Hamburg</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_03"> Niedersachsen</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_04"> Bremen</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_05"> Nordrhein-Westfalen</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_06"> Hessen</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_07"> Rheinland-Pfalz</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_08"> Baden-Württemberg</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_09"> Bayern</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_10"> Saarland</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_11"> Berlin</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_12"> Brandenburg</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_13"> Mecklenburg-Vorpommern</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_14"> Sachsen</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_15"> Sachsen-Anhalt</label>
+                        <label class="checkbox-row"><input type="checkbox" id="uland_16"> Thüringen</label>
+                    </div>
+                    </details>
+                </div>
+            </details>
+        </div>
         
         
         

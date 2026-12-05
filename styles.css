@@ -105,3 +105,65 @@
     height: 300px;
     margin: 5px;
 }
+.filter {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 250px;
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+summary {
+    cursor: pointer;
+    padding: 10px;
+}
+.submenu{
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Tabelle der Checkboxen */
+.checkbox-table {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Einzelne Zeile */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid #555;
+    cursor: pointer;
+}
+
+/* Letzte Zeile ohne unteren Rand */
+.checkbox-row:last-child {
+    border-bottom: none;
+}
+
+/* Hover-Effekt */
+.checkbox-row:hover {
+    background: #C0C0C0;
+}
+
+/* Checkbox-Größe */
+.checkbox-row input {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
