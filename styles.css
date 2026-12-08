@@ -101,18 +101,19 @@
     margin: 0;
 }
 .statistik-container {
-    width: 15%;
-    height: 300px;
+    width: auto;
+    height: auto;
     margin: 5px;
 }
 .filter {
-  display: flex;
-  flex-direction: column;
+  display: block;
   margin-top: 10px;
   border: 1px solid #555;
   border-radius: 6px;
-  overflow: hidden;
-  width: 250px;
+  overflow-y: auto;
+  width: 350px;
+  height: auto;
+  max-height: 400px;
   background: white;
   border-radius: 8px;
   padding: 10px;
