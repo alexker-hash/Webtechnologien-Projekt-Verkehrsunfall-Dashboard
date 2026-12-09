@@ -1,7 +1,7 @@
 #Map{
     border: 5px solid black;
-    width: 85%;
-    height: 300px;
+    width: 850px;
+    height: 500px;
     padding: 10px;
     margin-top: 20px;
     align-self: right;
@@ -63,7 +63,7 @@
 }
 .dashboard {
     display: grid;
-    grid-template-columns: 530px 730px;
+    grid-template-columns: 430px 630px;
     gap: 20px;
     align-items: start;
     padding: 10px;
