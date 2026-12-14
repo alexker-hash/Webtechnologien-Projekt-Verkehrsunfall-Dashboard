@@ -1,102 +1,91 @@
 <?php
-// Liefert aggregierte Kennzahlen und Diagrammdaten (Epic E-03) als JSON aus der Datenbank.
-$verbindung = require __DIR__ . '/db.inc.php';
-
 header('Content-Type: application/json; charset=utf-8');
+$verbindung = include('db.inc.php');
 
-/**
- * Führt eine SQL-Abfrage (optional mit Prepared-Statement-Parametern) aus und gibt alle Zeilen zurück.
- */
-function fuehreAbfrageAus(mysqli $verbindung, string $sql, string $typen, array $werte): array
-{
-    $stmt = $verbindung->prepare($sql);
+// Führt eine SQL-Abfrage (mit Prepared Statement bei Filtern) aus und gibt alle Zeilen zurück
+function holeDaten($verbindung, $sql, $typen, $werte) {
+    $zeilen = array();
+    $stmt = mysqli_prepare($verbindung, $sql);
     if ($typen !== '') {
-        $stmt->bind_param($typen, ...$werte);
+        mysqli_stmt_bind_param($stmt, $typen, ...$werte);
     }
-    $stmt->execute();
-    $ergebnis = $stmt->get_result();
-    $zeilen = $ergebnis->fetch_all(MYSQLI_ASSOC);
-    $ergebnis->free();
-    $stmt->close();
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    while ($row = mysqli_fetch_assoc($result)) {
+        array_push($zeilen, $row);
+    }
+    mysqli_stmt_close($stmt);
     return $zeilen;
 }
 
-try {
-    // Optionale Filterparameter aus $_GET sicher prüfen
-    $intFilter = [
-        'jahr' => 'UJAHR',
-        'monat' => 'UMONAT',
-        'wochentag' => 'UWOCHENTAG',
-        'ukategorie' => 'UKATEGORIE',
-        'uart' => 'UART',
-        'ulichtverh' => 'ULICHTVERH',
-    ];
+// Erlaubte Zahlen-Filter aus $_GET und zugehörige Tabellenspalten
+$intFilter = array(
+    'jahr' => 'UJAHR',
+    'monat' => 'UMONAT',
+    'stunde' => 'USTUNDE',
+    'wochentag' => 'UWOCHENTAG',
+    'ukategorie' => 'UKATEGORIE',
+    'utyp' => 'UTYP1',
+    'uart' => 'UART',
+    'uland' => 'ULAND',
+    'ulichtverh' => 'ULICHTVERH',
+);
 
-    $bedingungen = [];
-    $typen = '';
-    $werte = [];
+$bedingungen = array();
+$typen = '';
+$werte = array();
 
-    foreach ($intFilter as $param => $spalte) {
-        if (isset($_GET[$param]) && $_GET[$param] !== '') {
-            $wert = filter_var($_GET[$param], FILTER_VALIDATE_INT);
+foreach ($intFilter as $param => $spalte) {
+    if (isset($_GET[$param]) && $_GET[$param] !== '') {
+        $platzhalter = array();
+        foreach (explode(',', $_GET[$param]) as $teil) {
+            $teil = trim($teil);
+            if ($teil === '') continue;
+            $wert = filter_var($teil, FILTER_VALIDATE_INT);
             if ($wert === false) {
-                http_response_code(400);
-                echo json_encode(['error' => "Ungültiger Filterwert für '$param'."], JSON_UNESCAPED_UNICODE);
+                echo json_encode(array('error' => 'Ungültiger Filterwert.'));
+                mysqli_close($verbindung);
                 exit;
             }
-            $bedingungen[] = "$spalte = ?";
+            array_push($platzhalter, '?');
             $typen .= 'i';
-            $werte[] = $wert;
+            array_push($werte, $wert);
+        }
+        if (count($platzhalter) > 0) {
+            array_push($bedingungen, "$spalte IN (" . implode(',', $platzhalter) . ")");
         }
     }
-
-    // Verkehrsart gegen Whitelist prüfen (kein direkter Benutzereingabe-String im SQL)
-    $erlaubteVerkehrsarten = ['IstRad', 'IstPKW', 'IstFuss', 'IstKrad', 'IstGkfz', 'IstSonstig'];
-    if (isset($_GET['verkehrsart']) && $_GET['verkehrsart'] !== '') {
-        $verkehrsart = $_GET['verkehrsart'];
-        if (!in_array($verkehrsart, $erlaubteVerkehrsarten, true)) {
-            http_response_code(400);
-            echo json_encode(['error' => "Ungültige Verkehrsart."], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-        $bedingungen[] = "$verkehrsart = 1";
-    }
-
-    $where = count($bedingungen) > 0 ? 'WHERE ' . implode(' AND ', $bedingungen) : '';
-
-    // US-12: Drei Kennzahlen zur aktuellen Auswahl
-    $sqlKennzahlen = "SELECT COUNT(*) AS gesamt,
-                             COALESCE(SUM(IstRad = 1), 0) AS mitRad,
-                             COALESCE(SUM(UKATEGORIE = 2), 0) AS mitSchwerverletzten
-                      FROM Unfalldaten $where";
-    $kennzahlen = fuehreAbfrageAus($verbindung, $sqlKennzahlen, $typen, $werte);
-
-    // US-13: Monatliche Entwicklung nach Jahr und Monat
-    $sqlMonate = "SELECT UJAHR, UMONAT, COUNT(*) AS anzahl
-                  FROM Unfalldaten $where
-                  GROUP BY UJAHR, UMONAT
-                  ORDER BY UJAHR, UMONAT";
-    $monate = fuehreAbfrageAus($verbindung, $sqlMonate, $typen, $werte);
-
-    // US-14: Verteilung der Unfallkategorien
-    $sqlKategorien = "SELECT UKATEGORIE, COUNT(*) AS anzahl
-                      FROM Unfalldaten $where
-                      GROUP BY UKATEGORIE
-                      ORDER BY UKATEGORIE";
-    $kategorien = fuehreAbfrageAus($verbindung, $sqlKategorien, $typen, $werte);
-
-    echo json_encode(
-        [
-            'kennzahlen' => $kennzahlen[0],
-            'monate' => $monate,
-            'kategorien' => $kategorien,
-        ],
-        JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
-    );
-} catch (mysqli_sql_exception | JsonException $e) {
-    error_log($e->getMessage());
-    http_response_code(500);
-    echo json_encode(['error' => 'Die Statistiken konnten nicht geladen werden.'], JSON_UNESCAPED_UNICODE);
-} finally {
-    $verbindung->close();
 }
+
+// Erlaubte Verkehrsarten gegen feste Liste prüfen
+$erlaubteVerkehrsarten = array('IstRad', 'IstPKW', 'IstFuss', 'IstKrad', 'IstGkfz', 'IstSonstig');
+if (isset($_GET['verkehrsart']) && $_GET['verkehrsart'] !== '') {
+    foreach (explode(',', $_GET['verkehrsart']) as $teil) {
+        $art = trim($teil);
+        if ($art !== '' && in_array($art, $erlaubteVerkehrsarten)) {
+            array_push($bedingungen, "$art = 1");
+        }
+    }
+}
+
+$where = count($bedingungen) > 0 ? 'WHERE ' . implode(' AND ', $bedingungen) : '';
+
+// US-12 Kennzahlen, US-13 Monatsverlauf, US-14 Kategorien abfragen
+$kennzahlen = holeDaten($verbindung,
+    "SELECT COUNT(*) AS gesamt, COALESCE(SUM(IstRad = 1), 0) AS mitRad, COALESCE(SUM(UKATEGORIE = 2), 0) AS mitSchwerverletzten FROM Unfalldaten $where",
+    $typen, $werte);
+$monate = holeDaten($verbindung,
+    "SELECT UJAHR, UMONAT, COUNT(*) AS anzahl FROM Unfalldaten $where GROUP BY UJAHR, UMONAT ORDER BY UJAHR, UMONAT",
+    $typen, $werte);
+$kategorien = holeDaten($verbindung,
+    "SELECT UKATEGORIE, COUNT(*) AS anzahl FROM Unfalldaten $where GROUP BY UKATEGORIE ORDER BY UKATEGORIE",
+    $typen, $werte);
+
+mysqli_close($verbindung);
+
+echo json_encode(array(
+    'kennzahlen' => $kennzahlen[0],
+    'monate' => $monate,
+    'kategorien' => $kategorien,
+), JSON_INVALID_UTF8_SUBSTITUTE);
+?>

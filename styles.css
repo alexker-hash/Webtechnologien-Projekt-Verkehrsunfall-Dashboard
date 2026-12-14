@@ -47,14 +47,32 @@
     margin-bottom: 5px;
 }
 
+.diagramme-bereich{
+    display: flex;
+    gap: 15px;
+}
+
 .diagramm-box{
     border: 1px solid gray;
     padding: 10px;
-    margin-top: 15px;
+    flex: 1;
+    min-width: 0;
 }
 
 #diagrammFilterSteuerung{
     margin-top: 10px;
+}
+
+.statistik-hinweis{
+    margin: 8px 0 12px 0;
+    padding: 8px 10px;
+    border: 1px solid #888;
+    background-color: #fff8dc;
+    font-weight: bold;
+}
+
+.statistik-hinweis:empty{
+    display: none;
 }
 .hauptbereich {
     display: flex;
