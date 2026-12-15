@@ -81,11 +81,17 @@ $kategorien = holeDaten($verbindung,
     "SELECT UKATEGORIE, COUNT(*) AS anzahl FROM Unfalldaten $where GROUP BY UKATEGORIE ORDER BY UKATEGORIE",
     $typen, $werte);
 
+// Die Detailansicht bleibt auch bei großen Treffermengen auf 5.000 Zeilen begrenzt.
+$tabellenDaten = holeDaten($verbindung,
+    "SELECT * FROM Unfalldaten $where ORDER BY FID, OBJECTID LIMIT 5000",
+    $typen, $werte);
+
 mysqli_close($verbindung);
 
 echo json_encode(array(
     'kennzahlen' => $kennzahlen[0],
     'monate' => $monate,
     'kategorien' => $kategorien,
+    'tabelle' => $tabellenDaten,
 ), JSON_INVALID_UTF8_SUBSTITUTE);
 ?>

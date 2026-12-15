@@ -18,10 +18,42 @@
 #SQL-Tabelle{
     border: 5px solid black;
     width: 300px;
-    height: 400px;
+    height: auto;
     padding: 10px;
     margin-top: 20px;
 }
+.sql-tabellen-scroll {
+    max-height: 500px;
+    overflow: auto;
+}
+#unfallTabelle {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font: 14px/1.5 Arial, sans-serif;
+}
+#unfallTabelle caption {
+    text-align: left;
+    padding: 8px 0;
+}
+#unfallTabelle th, #unfallTabelle td {
+    padding: 8px 12px;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    min-width: 90px;
+    max-width: 320px;
+    overflow-wrap: break-word;
+}
+#unfallTabelle th {
+    position: sticky;
+    top: 0;
+    background: #e8edf5;
+    z-index: 1;
+    white-space: nowrap;
+}
+#unfallTabelle tbody tr:nth-child(even) { background: #f5f7fa; }
+#unfallTabelle tbody tr:hover { background: #eaf2ff; }
 #StatistikenDiagramme{
     border: 5px solid black;
     width: 700px;
