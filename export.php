@@ -11,7 +11,7 @@ $tmpName = $_FILES['csv_datei']['tmp_name'];
 if (($handle = fopen($tmpName, 'r')) !== false) {
     
     // Optional: Erste Zeile (Kopfzeile/Überschriften) überspringen
-    fgetcsv($handle, 1000, ';');
+    fgetcsv($handle, 1000, ';', '"', '');
 
     // SQL-Befehl vorbereiten (schützt vor SQL-Injection)
     $stmt = $verbindung->prepare("INSERT INTO Unfalldaten (FID, OBJECTID, ULAND, UREGBEZ, UKREIS, UGEMEINDE, UJAHR, UMONAT, USTUNDE, UWOCHENTAG, UKATEGORIE, UART, UTYP1, ULICHTVERH, IstStrasse, IstRad, IstPKW, IstFuss, IstKrad, IstGkfz, IstSonstig, LINREFX, LINREFY, XGCSWGS84, YGCSWGS84) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?); ");
@@ -22,7 +22,7 @@ if (($handle = fopen($tmpName, 'r')) !== false) {
     $verbindung->begin_transaction();
 
     // Alle weiteren Zeilen durchlaufen (Trennzeichen ';' ggf. auf ',' ändern)
-    while (($daten = fgetcsv($handle, 1000, ';')) !== false) {
+    while (($daten = fgetcsv($handle, 1000, ';', '"', '')) !== false) {
         // Leere Zeilen überspringen
         if (count($daten) !== 25) continue;
 

@@ -1,29 +1,21 @@
 "use strict";
-
 const MONATSNAMEN = [
     "Januar", "Februar", "März", "April", "Mai", "Juni",
     "Juli", "August", "September", "Oktober", "November", "Dezember"
 ];
-
-// Zuordnung gemäß DSB_Unfallatlas (UKATEGORIE: 1, 2, 3)
 const KATEGORIEN = [
     "Unfall mit Getöteten",
     "Unfall mit Schwerverletzten",
     "Unfall mit Leichtverletzten"
 ];
-
 let zeitChart = null;
 let kategorieChart = null;
-let aktiverKategorieFilter = null; // 1, 2, 3 oder null
-
+let aktiverKategorieFilter = null;
 document.addEventListener("DOMContentLoaded", function () {
     erstelleDiagramme();
-    ladeStatistiken();
+    // Beim Laden der Seite noch keine Datenabfrage durchführen.
+    // Erst nach Auswahl eines Filters werden Daten geladen.
 });
-
-/**
- * Erstellt beide Chart.js-Instanzen einmalig (später Aktualisierung über chart.update()).
- */
 function erstelleDiagramme() {
     zeitChart = new Chart(document.getElementById("zeitDiagramm"), {
         type: "line",
@@ -44,7 +36,6 @@ function erstelleDiagramme() {
             }
         }
     });
-
     kategorieChart = new Chart(document.getElementById("kategorieDiagramm"), {
         type: "bar",
         data: {
@@ -61,7 +52,6 @@ function erstelleDiagramme() {
             scales: {
                 y: { beginAtZero: true }
             },
-            // US-15: Klick auf Balken setzt Kategoriefilter (Index 0..2 -> UKATEGORIE 1..3)
             onClick: function (event, elements) {
                 if (elements.length > 0) {
                     setzeKategorieFilter(elements[0].index + 1);
@@ -70,53 +60,90 @@ function erstelleDiagramme() {
         }
     });
 }
-
 /**
- * Lädt aggregierte Kennzahlen und Diagrammdaten asynchron von statistiken.php.
+ * Liest die aktuell ausgewählten Checkboxen aus.
  */
-async function ladeStatistiken(zusatzFilter = {}) {
-    const params = new URLSearchParams();
-
-    for (const [key, value] of Object.entries(zusatzFilter)) {
-        if (value !== null && value !== undefined && value !== "") {
-            params.set(key, value);
-        }
-    }
-
+function holeAusgewaehlteFilter() {
+    const filter = Array.from(
+        document.querySelectorAll('.filter input[type="checkbox"]:checked')
+    ).map(cb => cb.id);
+    // Alle-Checkboxen sind keine eigenständigen Filter.
+    const alleCheckboxen = [
+        "alles_jahre",
+        "alle_monate",
+        "alle_stunden",
+        "ukategorie_alle",
+        "utyp_alle",
+        "uart_alle",
+        "uland_alle"
+    ];
+    const aktiveFilter = filter.filter(id => {
+        return !alleCheckboxen.includes(id);
+    });
+    // Einen eventuell durch Diagrammklick gesetzten Filter ergänzen.
     if (aktiverKategorieFilter !== null) {
-        params.set("ukategorie", aktiverKategorieFilter);
+        aktiveFilter.push("ukategorie_" + aktiverKategorieFilter);
     }
-
-    const query = params.toString();
-    const url = query !== "" ? "statistics.php?" + query : "statistics.php";
-
+    return [...new Set(aktiveFilter)];
+}
+/**
+ * Lädt die Statistiken per POST aus statistics.php.
+ */
+async function ladeStatistiken() {
+    const ausgewaehlteFilter = holeAusgewaehlteFilter();
+    if (ausgewaehlteFilter.length === 0) {
+        console.log("Keine Filter ausgewählt. Keine Datenabfrage.");
+        document.getElementById("kpiGesamt").textContent = "0";
+        document.getElementById("kpiRad").textContent = "0";
+        document.getElementById("kpiSchwerverletzte").textContent = "0";
+        zeitChart.data.labels = [];
+        zeitChart.data.datasets[0].data = [];
+        zeitChart.update();
+        kategorieChart.data.datasets[0].data = [0, 0, 0];
+        kategorieChart.update();
+        return;
+    }
     try {
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error("HTTP-Fehler " + response.status);
-        }
+        const response = await fetch("statistics.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                filter: ausgewaehlteFilter
+            })
+        });
         const daten = await response.json();
+        if (!response.ok) {
+            throw new Error(daten.error || "HTTP-Fehler " + response.status);
+        }
+        if (daten.status !== "success") {
+            throw new Error(daten.error || "Die Daten konnten nicht geladen werden.");
+        }
+        console.log("Statistiken erfolgreich geladen:");
+        console.log(daten);
         aktualisiereAnsicht(daten);
     } catch (error) {
         console.error("Fehler beim Laden der Statistiken:", error);
     }
 }
-
+// Funktion auch für filter.js verfügbar machen.
+window.ladeStatistiken = ladeStatistiken;
 /**
- * Aktualisiert alle Bestandteile von Epic E-03 mit den Serverdaten.
+ * Aktualisiert Kennzahlen und Diagramme.
  */
 function aktualisiereAnsicht(daten) {
-    // US-12: Drei Kennzahlen
-    document.getElementById("kpiGesamt").textContent = Number(daten.kennzahlen.gesamt);
-    document.getElementById("kpiRad").textContent = Number(daten.kennzahlen.mitRad);
-    document.getElementById("kpiSchwerverletzte").textContent = Number(daten.kennzahlen.mitSchwerverletzten);
-
+    document.getElementById("kpiGesamt").textContent =
+        Number(daten.kennzahlen.gesamt);
+    document.getElementById("kpiRad").textContent =
+        Number(daten.kennzahlen.mitRad);
+    document.getElementById("kpiSchwerverletzte").textContent =
+        Number(daten.kennzahlen.mitSchwerverletzten);
     updateZeitDiagramm(daten.monate);
     updateKategorieDiagramm(daten.kategorien);
 }
-
 /**
- * US-13: Baut die chronologische Monatsachse inkl. 0-Monaten und aktualisiert das Liniendiagramm.
+ * Aktualisiert das Liniendiagramm.
  */
 function updateZeitDiagramm(monatsDaten) {
     if (monatsDaten.length === 0) {
@@ -125,76 +152,61 @@ function updateZeitDiagramm(monatsDaten) {
         zeitChart.update();
         return;
     }
-
     const werteMap = {};
     for (const eintrag of monatsDaten) {
-        const schluessel = Number(eintrag.UJAHR) + "-" + Number(eintrag.UMONAT);
+        const schluessel =
+            Number(eintrag.UJAHR) + "-" + Number(eintrag.UMONAT);
         werteMap[schluessel] = Number(eintrag.anzahl);
     }
-
     let jahr = Number(monatsDaten[0].UJAHR);
     let monat = Number(monatsDaten[0].UMONAT);
     const endJahr = Number(monatsDaten[monatsDaten.length - 1].UJAHR);
     const endMonat = Number(monatsDaten[monatsDaten.length - 1].UMONAT);
-
     const labels = [];
     const werte = [];
-
     while (jahr < endJahr || (jahr === endJahr && monat <= endMonat)) {
         const schluessel = jahr + "-" + monat;
         labels.push(MONATSNAMEN[monat - 1] + " " + jahr);
         werte.push(werteMap[schluessel] || 0);
-
-        monat = monat + 1;
+        monat++;
         if (monat > 12) {
             monat = 1;
-            jahr = jahr + 1;
+            jahr++;
         }
     }
-
     zeitChart.data.labels = labels;
     zeitChart.data.datasets[0].data = werte;
     zeitChart.update();
 }
-
 /**
- * US-14: Aktualisiert die Balkenwerte der drei Schwerekategorien.
+ * Aktualisiert das Balkendiagramm.
  */
 function updateKategorieDiagramm(kategorieDaten) {
     const werte = [0, 0, 0];
-
     for (const eintrag of kategorieDaten) {
         const index = Number(eintrag.UKATEGORIE) - 1;
         if (index >= 0 && index < 3) {
             werte[index] = Number(eintrag.anzahl);
         }
     }
-
     kategorieChart.data.datasets[0].data = werte;
     kategorieChart.update();
 }
-
 /**
- * US-15: Setzt den Kategoriefilter nach Balkenklick und lädt neu.
+ * Setzt den Kategoriefilter durch Klick auf einen Balken.
  */
 function setzeKategorieFilter(kategorieCode) {
     aktiverKategorieFilter = kategorieCode;
-    document.getElementById("diagrammFilterInfo").textContent =
-        "Aktiver Kategoriefilter: " + KATEGORIEN[kategorieCode - 1];
+    document.getElementById("diagrammFilterInfo").textContent = "Aktiver Kategoriefilter: " + KATEGORIEN[kategorieCode - 1];
     document.getElementById("resetDiagrammFilterBtn").disabled = false;
-
-    // TODO: Gemeinsame Filterfunktion des Teams aufrufen (Karte & Tabelle mitfiltern)
     ladeStatistiken();
 }
-
 /**
- * US-15: Hebt nur den Diagrammfilter auf und lädt neu.
+ * Setzt den Diagrammfilter zurück.
  */
 function resetKategorieFilter() {
     aktiverKategorieFilter = null;
-    document.getElementById("diagrammFilterInfo").textContent = "Aktiver Kategoriefilter: keiner";
+    document.getElementById("diagrammFilterInfo").textContent ="Aktiver Kategoriefilter: keiner";
     document.getElementById("resetDiagrammFilterBtn").disabled = true;
-
-    // TODO: Gemeinsame Filterfunktion des Teams ohne Kategoriefilter aufrufen
     ladeStatistiken();
 }
