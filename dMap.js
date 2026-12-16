@@ -92,21 +92,17 @@ function showMarker(ergebnis, map) {
     features.push(marker);
     // Den aktuellen Kartenausschnitt beim Hinzufügen von Markern beibehalten.
 }
-async function loadTestMarker() {
-    try {
-        const response = await fetch('testUnfaelle.php');
-        if (!response.ok) {
-            throw new Error('Testunfälle konnten nicht geladen werden.');
-        }
+// Setzt die Marker für die aktuelle AJAX-Filterauswahl (maximal 5.000 Unfälle).
+function aktualisiereMarker(unfaelle) {
+    if (!map || !markerLayer) return;
+    markerLayer.clearLayers();
+    features = [];
 
-        const unfaelle = await response.json();
-        for (const unfall of unfaelle) {
-            const ergebnis = ordneUnfallwerteZu(unfall);
-            if (ergebnis.latitude !== null && ergebnis.longitude !== null) {
-                showMarker(ergebnis, map);
-            }
+    for (const unfall of unfaelle) {
+        const ergebnis = ordneUnfallwerteZu(unfall);
+        if (ergebnis.latitude !== null && ergebnis.longitude !== null &&
+            Math.abs(ergebnis.latitude) <= 90 && Math.abs(ergebnis.longitude) <= 180) {
+            showMarker(ergebnis, map);
         }
-    } catch (error) {
-        console.error('Fehler beim Laden der Testunfälle:', error);
     }
 }

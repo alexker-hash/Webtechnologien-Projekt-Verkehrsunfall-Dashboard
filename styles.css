@@ -1,11 +1,10 @@
 #Map{
     border: 5px solid black;
-    width: 85%;
+    box-sizing: border-box;
+    width: 100%;
     height: 500px;
     padding: 10px;
     margin-top: 20px;
-    align-self: right;
-    margin-left: 30px;
 }
 #Statistics{
     border: 5px solid black;
@@ -18,10 +17,42 @@
 #SQL-Tabelle{
     border: 5px solid black;
     width: 300px;
-    height: 400px;
+    height: auto;
     padding: 10px;
     margin-top: 20px;
 }
+.sql-tabellen-scroll {
+    max-height: 500px;
+    overflow: auto;
+}
+#unfallTabelle {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font: 14px/1.5 Arial, sans-serif;
+}
+#unfallTabelle caption {
+    text-align: left;
+    padding: 8px 0;
+}
+#unfallTabelle th, #unfallTabelle td {
+    padding: 8px 12px;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    min-width: 90px;
+    max-width: 320px;
+    overflow-wrap: break-word;
+}
+#unfallTabelle th {
+    position: sticky;
+    top: 0;
+    background: #e8edf5;
+    z-index: 1;
+    white-space: nowrap;
+}
+#unfallTabelle tbody tr:nth-child(even) { background: #f5f7fa; }
+#unfallTabelle tbody tr:hover { background: #eaf2ff; }
 #StatistikenDiagramme{
     border: 5px solid black;
     width: 700px;
@@ -47,14 +78,32 @@
     margin-bottom: 5px;
 }
 
+.diagramme-bereich{
+    display: flex;
+    gap: 15px;
+}
+
 .diagramm-box{
     border: 1px solid gray;
     padding: 10px;
-    margin-top: 15px;
+    flex: 1;
+    min-width: 0;
 }
 
 #diagrammFilterSteuerung{
     margin-top: 10px;
+}
+
+.statistik-hinweis{
+    margin: 8px 0 12px 0;
+    padding: 8px 10px;
+    border: 1px solid #888;
+    background-color: #fff8dc;
+    font-weight: bold;
+}
+
+.statistik-hinweis:empty{
+    display: none;
 }
 .hauptbereich {
     display: flex;
@@ -63,10 +112,13 @@
 }
 .dashboard {
     display: grid;
-    grid-template-columns: 430px 630px;
+    grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
     gap: 20px;
     align-items: start;
     padding: 10px;
+}
+.dashboard > * {
+    min-width: 0;
 }
 .statistik-container {
     display: flex;
@@ -103,15 +155,17 @@
 .statistik-container {
     width: auto;
     height: auto;
-    margin: 5px;
+    margin: 0;
 }
 .filter {
   display: block;
-  margin-top: 10px;
+  box-sizing: border-box;
+  margin-top: 0;
   border: 1px solid #555;
   border-radius: 6px;
   overflow-y: auto;
-  width: 350px;
+  width: 100%;
+  overflow-wrap: anywhere;
   height: auto;
   max-height: 400px;
   background: white;
@@ -164,6 +218,7 @@ summary {
 
 /* Checkbox-Größe */
 .checkbox-row input {
+    flex-shrink: 0;
     width: 17px;
     height: 17px;
     cursor: pointer;

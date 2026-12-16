@@ -15,10 +15,13 @@
     <script src="exportData.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="statisticsCharts.js" defer></script>
-    <script>onload = function(){
-            var map = initMap();
-            loadTestMarker();            
-        }</script>
+    <script>onload = function(){ var map = initMap();loadTestMarker();}</script>
+    <script src="sqlTable.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            initMap();
+        });
+    </script>
 </head>
 <body>
     
@@ -231,9 +234,20 @@
 
 
     </div>
-    <div id="SQL-Tabelle">Beispiel-SQL-Tabelle/AlleErgebnisse</div>
+    <div id="SQL-Tabelle">
+        <h2>Gefilterte Unfalldaten</h2>
+        <p id="tabelleHinweis" role="status" aria-live="polite">Lade Unfalldaten …</p>
+        <div class="sql-tabellen-scroll" tabindex="0" role="region" aria-label="Gefilterte Unfalldaten, scrollbar">
+            <table id="unfallTabelle">
+                <caption>Ergebnisse der aktuellen Filterauswahl (maximal 5.000 Datensätze)</caption>
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
     <div id="StatistikenDiagramme">
         <h2>Statistiken &amp; Diagramme</h2>
+        <p id="statistikHinweis" class="statistik-hinweis" role="status" aria-live="polite"></p>
 
         <!-- US-12: Drei Kennzahlen zur Auswahl -->
         <div id="kennzahlenContainer" class="kennzahlen-bereich">
@@ -251,21 +265,23 @@
             </div>
         </div>
 
-        <!-- US-13: Monatliche Entwicklung (Zeitdiagramm) -->
-        <div class="diagramm-box">
-            <h3>Monatliche Entwicklung</h3>
-            <canvas id="zeitDiagramm"></canvas>
-        </div>
+        <div class="diagramme-bereich">
+            <!-- US-13: Monatliche Entwicklung (Zeitdiagramm) -->
+            <div class="diagramm-box">
+                <h3>Monatliche Entwicklung</h3>
+                <canvas id="zeitDiagramm"></canvas>
+            </div>
 
-        <!-- US-14 & US-15: Verteilung der Unfallkategorien (Balkendiagramm + Klick-Filter) -->
-        <div class="diagramm-box">
-            <h3>Verteilung der Unfallkategorien</h3>
-            <canvas id="kategorieDiagramm"></canvas>
-            <div id="diagrammFilterSteuerung">
-                <p id="diagrammFilterInfo">Aktiver Kategoriefilter: keiner</p>
-                <button type="button" id="resetDiagrammFilterBtn" onclick="resetKategorieFilter()" disabled>
-                    Kategoriefilter entfernen
-                </button>
+            <!-- US-14 & US-15: Verteilung der Unfallkategorien (Balkendiagramm + Klick-Filter) -->
+            <div class="diagramm-box">
+                <h3>Verteilung der Unfallkategorien</h3>
+                <canvas id="kategorieDiagramm"></canvas>
+                <div id="diagrammFilterSteuerung">
+                    <p id="diagrammFilterInfo">Aktiver Kategoriefilter: keiner</p>
+                    <button type="button" id="resetDiagrammFilterBtn" onclick="resetKategorieFilter()" disabled>
+                        Kategoriefilter entfernen
+                    </button>
+                </div>
             </div>
         </div>
     </div>
