@@ -1,0 +1,281 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 7713 >>
+stream
+q 0 0 0 rg 52.00 715.89 491.28 82.00 re f Q
+BT /F1 9.5 Tf 0.85 0.85 0.85 rg 68.00 767.89 Td (Hochschule Mainz - Fachbereich Technik - Webtechnologien \(WiSe 2026/27\)) Tj ET
+BT /F2 16 Tf 1 1 1 rg 68.00 745.89 Td (Projektdokumentation: Interaktives Verkehrsunfall-Dashboard) Tj ET
+BT /F1 10 Tf 0.85 0.85 0.85 rg 68.00 727.89 Td (Systemübersicht, Datengrundlage \(Unfallatlas\), zentrale Funktionen & Hinweise zur Abgabe) Tj ET
+q 0.95 0.95 0.95 rg 0.75 0.75 0.75 RG 0.6 w 52.00 663.89 491.28 24.00 re B Q
+q 0 0 0 rg 52.00 663.89 4.00 24.00 re f Q
+BT /F2 12 Tf 0 0 0 rg 64.00 671.39 Td (1. Zielsetzung und Projektüberblick) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 651.89 Td (Im Rahmen der Semesteraufgabe im Modul Webtechnologien \(WiSe 2026/27\) wurde ein datenbankgestütztes,) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 637.89 Td (interaktives Web-Dashboard zur räumlichen und inhaltlichen Analyse von Verkehrsunfällen in Deutschland) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 623.89 Td (entwickelt. Grundlage bildet der offizielle Unfallatlas der Statistischen Ämter des Bundes und der Länder.) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 603.89 Td (Die Anwendung verbindet eine georeferenzierte Kartenansicht, drei zentrale Kennzahlen, zwei interaktive) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 589.89 Td (Diagramme sowie eine detaillierte Ergebnistabelle zu einer synchronisierten Analyseoberfläche ohne) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 575.89 Td (vollständiges Neuladen der Seite.) Tj ET
+q 0.95 0.95 0.95 rg 0.75 0.75 0.75 RG 0.6 w 52.00 525.89 491.28 24.00 re B Q
+q 0 0 0 rg 52.00 525.89 4.00 24.00 re f Q
+BT /F2 12 Tf 0 0 0 rg 64.00 533.39 Td (2. Systemarchitektur und eingesetzte Technologien) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 513.89 Td (Die Anwendung folgt einer klaren Client-Server-Trennung gemäß den Vorgaben der Lehrveranstaltung \(PHP,) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 499.89 Td (MySQL, HTML, CSS und JavaScript ohne umfassende Frontend-Frameworks wie React oder Angular\):) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 479.89 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 479.89 Td (Frontend \(Browser\): HTML5-Struktur in index.html, responsives CSS-Grid/Flexbox-Layout in styles.css) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 466.09 Td (sowie JavaScript-Module für Karte, Diagramme, Tabelle und CSV-Upload.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 450.29 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 450.29 Td (Asynchrone Kommunikation \(AJAX\): Über XMLHttpRequest sendet das Frontend die gewählten) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 436.49 Td (Filterparameter per HTTP-GET an statistics.php und verarbeitet die zurückgelieferte JSON-Antwort ohne) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 422.69 Td (Seitenreload.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 406.89 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 406.89 Td (Backend & Datenbank: PHP-Endpunkte greifen über MySQLi \(db.inc.php\) auf die relationale Datenbank) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 393.09 Td (unfalldaten \(Tabelle Unfalldaten\) zu. SQL-Abfragen erfolgen mit Prepared Statements und) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 379.29 Td (Eingabevalidierung.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 363.49 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 363.49 Td (Eingesetzte Bibliotheken: Leaflet \(v1.9.4\) mit Leaflet.MarkerCluster \(v1.5.3\) für interaktive) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 349.69 Td (OpenStreetMap-Karten und performante Punkthäufung sowie Chart.js \(CDN\) für Canvas-basierte Linien-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 335.89 Td (und Balkendiagramme.) Tj ET
+BT /F2 10.5 Tf 0 0 0 rg 52.00 316.09 Td (Projektdateien und Zuständigkeiten) Tj ET
+q 0 0 0 rg 52.00 284.09 491.28 20.00 re f Q
+BT /F2 9.2 Tf 1 1 1 rg 58.00 290.59 Td (Datei) Tj ET
+BT /F2 9.2 Tf 1 1 1 rg 193.00 290.59 Td (Schicht) Tj ET
+BT /F2 9.2 Tf 1 1 1 rg 261.00 290.59 Td (Verantwortlichkeit) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 252.09 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 271.59 Td (index.html) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 252.09 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 271.59 Td (Frontend) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 255.00 252.09 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 271.59 Td (Aufbau von Kopfbereich, Filterbaum, Karte, Upload-Formular, Tabelle) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 259.59 Td (und Statistikbereich) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 220.09 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 239.59 Td (styles.css) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 220.09 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 239.59 Td (Frontend) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 255.00 220.09 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 239.59 Td (Design mit Grid/Flexbox, abgerundeten Rahmen, Buttons und) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 227.59 Td (Hinweisfeldern) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 188.09 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 207.59 Td (statisticsCharts.js) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 188.09 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 207.59 Td (Frontend) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 255.00 188.09 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 207.59 Td (Filterauswertung, zentraler AJAX-Abruf, 3 Kennzahlen,) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 195.59 Td (Chart.js-Diagramme & Balken-Klickfilter) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 156.09 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 175.59 Td (sqlTable.js) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 156.09 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 175.59 Td (Frontend) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 255.00 156.09 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 175.59 Td (Tabellarische Detailansicht mit gestaffeltem Nachladen \(100 Zeilen je) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 163.59 Td (Scroll-Schritt\)) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 124.09 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 143.59 Td (dMap.js / unfallZuordnung.js) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 124.09 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 143.59 Td (Frontend) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 255.00 124.09 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 143.59 Td (Leaflet-Karte, Marker-Clustering, Detail-Popups und) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 131.59 Td (Code-Übersetzung) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 92.09 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 111.59 Td (exportData.js) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 92.09 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 111.59 Td (Frontend) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 255.00 92.09 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 111.59 Td (Asynchroner CSV-Upload per FormData inkl. Anzeige des) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 99.59 Td (ausgewählten Dateinamens) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 72.09 135.00 20.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 79.59 Td (db.inc.php) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 72.09 68.00 20.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 79.59 Td (Backend) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 255.00 72.09 288.00 20.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 79.59 Td (Zentrale MySQLi-Verbindung zur Datenbank unfalldaten \(UTF-8mb4\)) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 8286 >>
+stream
+q 0 0 0 rg 52.00 773.89 491.28 20.00 re f Q
+BT /F2 9.2 Tf 1 1 1 rg 58.00 780.39 Td (Datei) Tj ET
+BT /F2 9.2 Tf 1 1 1 rg 193.00 780.39 Td (Schicht) Tj ET
+BT /F2 9.2 Tf 1 1 1 rg 261.00 780.39 Td (Verantwortlichkeit) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 741.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 761.39 Td (statistics.php) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 741.89 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 761.39 Td (Backend) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 255.00 741.89 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 761.39 Td (Validierte SQL-Filterung, Aggregation \(KPIs, Monate, Kategorien\)) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 749.39 Td (und 5.000er-Tabellenabfrage) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 709.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 729.39 Td (export.php) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 709.89 68.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 729.39 Td (Backend) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 255.00 709.89 288.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 729.39 Td (Transaktionaler Massenimport von Semikolon-getrennten) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 261.00 717.39 Td (Unfallatlas-CSV-Dateien) Tj ET
+q 0.95 0.95 0.95 rg 0.75 0.75 0.75 RG 0.6 w 52.00 665.89 491.28 24.00 re B Q
+q 0 0 0 rg 52.00 665.89 4.00 24.00 re f Q
+BT /F2 12 Tf 0 0 0 rg 64.00 673.39 Td (3. Datengrundlage, Datenbankschema und Attributkodierung) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 653.89 Td (Als Datengrundlage dient der amtliche Datensatz des Unfallatlas \(z. B. Unfallorte2016_LinRef.csv,) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 639.89 Td (WGS-84-Koordinaten XGCSWGS84 / YGCSWGS84\). Das Frontend greift niemals direkt auf CSV-Dateien oder) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 625.89 Td (MySQL zu, sondern bezieht alle Daten ausschließlich über HTTP-Endpunkte aus der Tabelle Unfalldaten) Tj ET
+BT /F1 10 Tf 0.08 0.08 0.08 rg 52.00 611.89 Td (\(Primärschlüssel FID\).) Tj ET
+BT /F2 10.5 Tf 0 0 0 rg 52.00 587.89 Td (Auszug der Attributkodierung gemäß DSB_Unfallatlas) Tj ET
+q 0 0 0 rg 52.00 555.89 491.28 20.00 re f Q
+BT /F2 9.2 Tf 1 1 1 rg 58.00 562.39 Td (Attribut) Tj ET
+BT /F2 9.2 Tf 1 1 1 rg 193.00 562.39 Td (Werte / Bedeutung im Dashboard) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 523.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 543.39 Td (UJAHR / UMONAT /) Tj ET
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 531.39 Td (USTUNDE) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 523.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 543.39 Td (Unfalljahr \(z. B. 2016-2022\), Monat \(1-12: Januar bis Dezember\), Stunde \(0-23 Uhr\)) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 491.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 511.39 Td (UWOCHENTAG) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 491.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 511.39 Td (1 = Sonntag, 2 = Montag, 3 = Dienstag, 4 = Mittwoch, 5 = Donnerstag, 6 = Freitag, 7 =) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 499.39 Td (Samstag) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 459.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 479.39 Td (UKATEGORIE) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 459.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 479.39 Td (1 = Unfall mit Getöteten, 2 = mit Schwerverletzten, 3 = mit Leichtverletzten \(4-7 optional) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 467.39 Td (filterbar\)) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 427.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 447.39 Td (UART) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 427.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 447.39 Td (1-9 = Kollisions-/Abkommungsarten \(z. B. 6 = Fahrzeug/Fußgänger\), 0 = Unfall) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 435.39 Td (anderer Art \(Checkbox uart_10\)) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 395.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 415.39 Td (UTYP1) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 395.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 415.39 Td (1 = Fahrunfall, 2 = Abbiegeunfall, 3 = Einbiegen/Kreuzen, 4 = Überschreiten, 5 =) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 403.39 Td (ruhender Verkehr, 6 = Längsverkehr, 7 = Sonstiger) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 363.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 383.39 Td (ULICHTVERH & IstStrasse) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 363.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 383.39 Td (ULICHTVERH: 0 Tageslicht, 1 Dämmerung, 2 Dunkelheit; IstStrasse: 0 trocken, 1) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 371.39 Td (nass/schlüpfrig, 2 winterglatt \(Tabellen-/Popup-Anzeige\)) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 52.00 331.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 351.39 Td (Verkehrsarten \(0/1\)) Tj ET
+q 1 1 1 rg 0.78 0.78 0.78 RG 0.5 w 187.00 331.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 351.39 Td (Indikatoren IstRad, IstPKW, IstFuss, IstKrad, IstGkfz, IstSonstig \(Hinweis: IstStrasse) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 339.39 Td (beschreibt den Straßenzustand, keine Verkehrsart\)) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 52.00 299.89 135.00 32.00 re B Q
+BT /F2 8.8 Tf 0.08 0.08 0.08 rg 58.00 319.39 Td (ULAND) Tj ET
+q 0.96 0.96 0.96 rg 0.78 0.78 0.78 RG 0.5 w 187.00 299.89 356.00 32.00 re B Q
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 319.39 Td (Bundeslandkennziffer 01 \(Schleswig-Holstein\) bis 16 \(Thüringen\) als zusätzliche) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.08 rg 193.00 307.39 Td (Analysedimension) Tj ET
+q 0.95 0.95 0.95 rg 0.75 0.75 0.75 RG 0.6 w 52.00 255.89 491.28 24.00 re B Q
+q 0 0 0 rg 52.00 255.89 4.00 24.00 re f Q
+BT /F2 12 Tf 0 0 0 rg 64.00 263.39 Td (4. Zentrale Funktionen des Dashboards) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 243.89 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 243.89 Td (Interaktive Kartenansicht \(dMap.js\): Darstellung der Unfallorte über OpenStreetMap-Kacheln mit farblich) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 230.09 Td (nach Unfallkategorie kodierten Markern \(rot = Getötete, gelb = Schwerverletzte, grün = Leichtverletzte\).) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 216.29 Td (MarkerCluster bündelt große Punktmengen; ein Klick auf einen Marker öffnet ein Detail-Popup \(FID,) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 202.49 Td (Kategorie, Unfallart, Unfalltyp\).) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 186.69 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 186.69 Td (Kombinierbare Filter & Rücksetzfunktion: Verschachtelte Checkbox-Filter für Zeit \(Jahr, Monat, Stunde,) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 172.89 Td (Wochentag\), Unfallkategorie, Unfalltyp/-art, beteiligte Verkehrsarten und Bundesland. Über 'Filter anwenden') Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 159.09 Td (werden alle Ansichten synchron aktualisiert; 'Filter zurücksetzen' stellt den Ausgangszustand wieder her.) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 145.29 Td (Eine Statuszeile zeigt jederzeit alle aktiven Filter verständlich an.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 129.49 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 129.49 Td (Kennzahlen \(KPIs, US-12\): Drei hervorgehobene Boxen zeigen Gesamtanzahl der Unfälle, Unfälle mit) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 115.69 Td (Fahrradbeteiligung und Unfälle mit Schwerverletzten basierend auf den vollständigen Datenbankaggregaten.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 99.89 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 99.89 Td (Diagramme & direkte Interaktion \(US-13 bis US-15\): Das Liniendiagramm visualisiert den chronologischen) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 86.09 Td (Monatsverlauf \(inkl. 0-Werten bei fehlenden Monaten\). Das Balkendiagramm zeigt die Verteilung der) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 72.29 Td (Unfallschwere. Ein Klick auf einen Balken filtert das gesamte Dashboard \(KPIs, Liniendiagramm, Tabelle und) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 4918 >>
+stream
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 789.89 Td (Karte\) auf diese Kategorie.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 774.09 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 774.09 Td (Tabellarische Ergebnisansicht \(sqlTable.js\): Zeigt die gefilterten Einzelfälle mit sprechenden Spaltennamen) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 760.29 Td (und dekodierten Merkmalen \(Wochentag, Lichtverhältnisse, Straßenzustand, Verkehrsbeteiligung\) in einem) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 746.49 Td (höhenstabilen Scroll-Container.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 730.69 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 730.69 Td (CSV-Import \(exportData.js / export.php\): Ermöglicht den Upload weiterer Jahresdateien direkt über das) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 716.89 Td (Dashboard in die MySQL-Datenbank \(inkl. Transaktion und Dezimalkomma-Konvertierung\).) Tj ET
+q 0.95 0.95 0.95 rg 0.75 0.75 0.75 RG 0.6 w 52.00 671.09 491.28 24.00 re B Q
+q 0 0 0 rg 52.00 671.09 4.00 24.00 re f Q
+BT /F2 12 Tf 0 0 0 rg 64.00 678.59 Td (5. Sicherheit, Validierung und Performance-Optimierung) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 659.09 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 659.09 Td (SQL-Injection-Schutz & Whitelisting: Alle Zahlenfilter \(jahr, monat, stunde, wochentag, ukategorie, utyp, uart,) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 645.29 Td (uland, ulichtverh\) werden per filter_var\(..., FILTER_VALIDATE_INT\) geprüft und über Prepared) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 631.49 Td (Statements \(mysqli_prepare / mysqli_stmt_bind_param\) gebunden. Verkehrsarten werden gegen eine feste) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 617.69 Td (Whitelist geprüft.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 601.89 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 601.89 Td (Ein gemeinsamer AJAX-Abruf: Anstelle separater Serverabfragen ruft statisticsCharts.js die Schnittstelle) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 588.09 Td (statistics.php einmalig per XMLHttpRequest auf und verteilt die Antwortdaten auf KPIs, Chart.js, Tabelle und) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 574.29 Td (Karte.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 558.49 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 558.49 Td (Datenbank- & Rendering-Geschwindigkeit: Die Sortierung nach dem Primärschlüssel \(ORDER BY FID LIMIT) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 544.69 Td (5000\) vermeidet teure Filesorts \(~280 ms Gesamtantwortzeit bei 151.673 Datensätzen\). Die Tabelle rendert) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 530.89 Td (gestaffelt in 100er-Blöcken beim Scrollen, und Leaflet nutzt chunkedLoading mit Sammel-Einfügen) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 517.09 Td (\(addLayers\).) Tj ET
+q 0.95 0.95 0.95 rg 0.75 0.75 0.75 RG 0.6 w 52.00 471.29 491.28 24.00 re B Q
+q 0 0 0 rg 52.00 471.29 4.00 24.00 re f Q
+BT /F2 12 Tf 0 0 0 rg 64.00 478.79 Td (6. Bekannte Einschränkungen und Checkliste für die Abgabe) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 459.29 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 459.29 Td (5.000er-Begrenzung in Karte und Tabelle: Für flüssige Browser-Interaktion laden Karte und Detailtabelle) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 445.49 Td (maximal 5.000 Treffer \(Hinweis im Tabellenkopf weist darauf hin\). KPIs und Diagramme berechnen stets alle) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 431.69 Td (Treffer in MySQL.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 415.89 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 415.89 Td (CSV-Spaltenstruktur in export.php: Das Upload-Skript prüft auf genau 25 Spalten \(Aufbau Jahrgang 2016\).) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 402.09 Td (Neuere Jahrgänge mit abweichender Spaltenanzahl müssen vorab angepasst werden.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 386.29 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 386.29 Td (Fehlermeldungen & Leerzustände: Bei 0 Treffern erscheinen verständliche Hinweise in Diagramm- und) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 372.49 Td (Tabellenbereich; ungültige Filterparameter liefern eine JSON-Fehlermeldung statt eines) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 358.69 Td (Programmabbruchs.) Tj ET
+BT /F2 10.5 Tf 0 0 0 rg 52.00 338.89 Td (Abgabe-Checkliste \(Frist: 03.01.2027, Kolloquium: 05.01.2027\)) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 322.89 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 322.89 Td (Vorhanden: Vollständige Quellcodedateien, Startanleitung \(README.md inkl. CREATE TABLE\),) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 309.09 Td (Projektdokumentation \(dieses PDF\).) Tj ET
+BT /F2 10 Tf 0 0 0 rg 56.00 293.29 Td (-) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 293.29 Td (Vor Abgabe noch ergänzen: Datenbank-Export \(.sql aus phpMyAdmin\), aussagekräftige Screenshots der) Tj ET
+BT /F1 9.8 Tf 0.08 0.08 0.08 rg 66.00 279.49 Td (laufenden Anwendung im Browser sowie ein maximal 60-sekündiger Screencast.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000428 00000 n 
+0000008193 00000 n 
+0000008345 00000 n 
+0000016683 00000 n 
+0000016835 00000 n 
+0000021806 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+21960
+%%EOF

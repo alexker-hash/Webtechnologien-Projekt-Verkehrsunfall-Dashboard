@@ -203,6 +203,15 @@
     gap: 8px;
 }
 
+.aktive-filter-info {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    background-color: #f5f7fa;
+    font-size: 14px;
+}
+
 .filter-aktionen button,
 #uploadForm button,
 .datei-btn {

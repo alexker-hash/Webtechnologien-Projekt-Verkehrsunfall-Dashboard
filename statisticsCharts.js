@@ -65,6 +65,25 @@ function uebernehmeFilterauswahl() {
     for (let i = 0; i < boxen.length; i++) {
         angewendeteFilter.push(boxen[i].id);
     }
+    zeigeAktiveFilter();
+}
+
+// Zeigt alle angewendeten Filter lesbar unterhalb der Filterbuttons an
+function zeigeAktiveFilter() {
+    const info = document.getElementById("aktiveFilterInfo");
+    if (!info) return;
+    const namen = [];
+    for (let i = 0; i < angewendeteFilter.length; i++) {
+        const id = angewendeteFilter[i];
+        if (id === "alles_jahre" || id.startsWith("alle_") || id.endsWith("_alle")) continue;
+        if (aktiverKategorieFilter !== null && id.startsWith("ukategorie_")) continue;
+        const box = document.getElementById(id);
+        if (box) namen.push(box.closest("label").textContent.trim());
+    }
+    if (aktiverKategorieFilter !== null) {
+        namen.push("Kategorie: " + KATEGORIEN[aktiverKategorieFilter - 1]);
+    }
+    info.textContent = namen.length > 0 ? "Aktive Filter: " + namen.join(", ") : "Aktive Filter: keine";
 }
 
 function wendeFilterAn() {
@@ -248,6 +267,7 @@ function setzeKategorieFilter(kategorieCode) {
     aktiverKategorieFilter = kategorieCode;
     document.getElementById("diagrammFilterInfo").textContent = "Aktiver Kategoriefilter: " + KATEGORIEN[kategorieCode - 1];
     document.getElementById("resetDiagrammFilterBtn").disabled = false;
+    zeigeAktiveFilter();
     ladeStatistiken();
     if (typeof window.onDiagrammKategorieChange === "function") {
         window.onDiagrammKategorieChange(aktiverKategorieFilter);
@@ -259,6 +279,7 @@ function resetKategorieFilter() {
     aktiverKategorieFilter = null;
     document.getElementById("diagrammFilterInfo").textContent = "Aktiver Kategoriefilter: keiner";
     document.getElementById("resetDiagrammFilterBtn").disabled = true;
+    zeigeAktiveFilter();
     ladeStatistiken();
     if (typeof window.onDiagrammKategorieChange === "function") {
         window.onDiagrammKategorieChange(null);
