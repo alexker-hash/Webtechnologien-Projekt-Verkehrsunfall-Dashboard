@@ -83,7 +83,7 @@ function showMarker(ergebnis, map) {
         icon: markerType
     }).bindPopup(
         // TODO: Hier die richtigen Feldnamen aus der Datenbank einfügen
-        '<p><b>Unfall:</b><br>' +
+        '<p><b>Unfall: ' + ergebnis.FID + '</b><br>' +
         'Kategorie: ' + ergebnis.UKATEGORIE + '<br>' +
         'Unfallart: ' + ergebnis.UART + '<br>' +
         'Unfalltyp: ' + ergebnis.UTYP1 + '</p>'

@@ -1,8 +1,9 @@
 
 function ordneUnfallwerteZu(unfall = {}) {
     const ergebnis = {};
+    
     const kategorie = String(unfall.UKATEGORIE).trim();
-      
+    ergebnis.FID = String(unfall.FID ?? '').trim() || 'Unbekannt';
     const latitude = String(unfall.YGCSWGS84 ?? '').trim().replace(',', '.');
     const longitude = String(unfall.XGCSWGS84 ?? '').trim().replace(',', '.');
     ergebnis.latitude = latitude !== '' && Number.isFinite(Number(latitude))
