@@ -1,3 +1,10 @@
+#uberschrift {
+    border: 5px solid black;
+    border-radius: 16px;
+    text-align: center;
+    padding: 12px 16px;
+    margin: 0 0 14px 0;
+}
 #Map{
     border: 5px solid black;
     border-radius: 16px;
@@ -27,7 +34,7 @@
     margin-bottom: 20px;
 }
 .sql-tabellen-scroll {
-    max-height: 500px;
+    height: 500px;
     overflow: auto;
 }
 #unfallTabelle {
@@ -150,8 +157,11 @@
     margin: 0;
 }
 #uploadForm {
-    
-    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
 }
 #SQL-Tabelle {
     width: auto;
@@ -174,15 +184,17 @@
   box-sizing: border-box;
   margin-top: 0;
   border: 1px solid #555;
-  border-radius: 6px;
   overflow-y: auto;
   width: 100%;
   overflow-wrap: anywhere;
   height: auto;
-  max-height: 400px;
+  max-height: 500px;
   background: white;
   border-radius: 8px;
   padding: 10px;
+}
+.filter:has(> details[open]) {
+  height: 500px;
 }
 
 .filter-aktionen {
@@ -193,13 +205,23 @@
 
 .filter-aktionen button,
 #uploadForm button,
-#fileInput::file-selector-button {
+.datei-btn {
     padding: 10px 18px;
     border: 1px solid #000;
     border-radius: 999px;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
+}
+
+.datei-btn,
+#uploadForm button {
+    box-sizing: border-box;
+    width: 230px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #filterAnwenden,
@@ -214,25 +236,37 @@
 }
 
 #filterZuruecksetzen,
-#fileInput::file-selector-button {
+.datei-btn {
     background-color: #fff;
     color: #000;
 }
 
 #filterZuruecksetzen:hover,
-#fileInput::file-selector-button:hover {
+.datei-btn:hover {
     background-color: #f0f0f0;
 }
 
 .filter-aktionen button:focus-visible,
 #uploadForm button:focus-visible,
-#fileInput:focus-visible {
+.datei-btn:focus-visible {
     outline: 2px solid #000;
     outline-offset: 3px;
 }
 
-#fileInput::file-selector-button {
-    margin-right: 10px;
+.datei-info {
+    padding: 8px 14px;
+    border: 1px dashed #888;
+    border-radius: 999px;
+    background-color: #f5f7fa;
+    color: #444;
+    font-size: 14px;
+}
+
+.datei-info.ausgewaehlt {
+    border-style: solid;
+    border-color: #000;
+    background-color: #eaf2ff;
+    color: #000;
 }
 
 #uploadForm button:disabled {

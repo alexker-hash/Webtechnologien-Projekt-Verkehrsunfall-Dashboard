@@ -83,7 +83,7 @@ $kategorien = holeDaten($verbindung,
 
 // Die Detailansicht bleibt auch bei großen Treffermengen auf 5.000 Zeilen begrenzt.
 $tabellenDaten = holeDaten($verbindung,
-    "SELECT * FROM Unfalldaten $where ORDER BY FID, OBJECTID LIMIT 5000",
+    "SELECT * FROM Unfalldaten $where ORDER BY FID LIMIT 5000",
     $typen, $werte);
 
 mysqli_close($verbindung);

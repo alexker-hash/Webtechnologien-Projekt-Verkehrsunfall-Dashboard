@@ -13,7 +13,7 @@ function initMap() {
         maxZoom: 18,
         attribution: '© OpenStreetMap contributors'
     }).addTo(map);
-        markerLayer = new L.MarkerClusterGroup().addTo(map);
+        markerLayer = new L.MarkerClusterGroup({ chunkedLoading: true }).addTo(map);
 
     initMarkers();
     
@@ -68,12 +68,8 @@ async function fitBounds() {
         map.fitBounds(bounds);
     }
 }
-function showMarker(ergebnis, map) {
-
-    
-
+function showMarker(ergebnis) {
     var markerType = yellowMarker; // Default
-// TODO: Hier die richtigen Feldnamen aus der Datenbank einfügen
     if (ergebnis.markerFarbe === 'greenMarker') markerType = greenMarker;
     if (ergebnis.markerFarbe === 'redMarker') markerType = redMarker;
     if (ergebnis.markerFarbe === 'yellowMarker') markerType = yellowMarker;
@@ -82,27 +78,27 @@ function showMarker(ergebnis, map) {
         clickable: true,
         icon: markerType
     }).bindPopup(
-        // TODO: Hier die richtigen Feldnamen aus der Datenbank einfügen
         '<p><b>Unfall: ' + ergebnis.FID + '</b><br>' +
         'Kategorie: ' + ergebnis.UKATEGORIE + '<br>' +
         'Unfallart: ' + ergebnis.UART + '<br>' +
         'Unfalltyp: ' + ergebnis.UTYP1 + '</p>'
-    ).addTo(markerLayer);
+    );
 
     features.push(marker);
-    // Den aktuellen Kartenausschnitt beim Hinzufügen von Markern beibehalten.
 }
+
 // Setzt die Marker für die aktuelle AJAX-Filterauswahl (maximal 5.000 Unfälle).
 function aktualisiereMarker(unfaelle) {
     if (!map || !markerLayer) return;
     markerLayer.clearLayers();
     features = [];
 
-    for (const unfall of unfaelle) {
-        const ergebnis = ordneUnfallwerteZu(unfall);
+    for (let i = 0; i < unfaelle.length; i++) {
+        const ergebnis = ordneUnfallwerteZu(unfaelle[i]);
         if (ergebnis.latitude !== null && ergebnis.longitude !== null &&
             Math.abs(ergebnis.latitude) <= 90 && Math.abs(ergebnis.longitude) <= 180) {
-            showMarker(ergebnis, map);
+            showMarker(ergebnis);
         }
     }
+    markerLayer.addLayers(features);
 }

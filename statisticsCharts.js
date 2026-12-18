@@ -35,9 +35,10 @@ document.addEventListener("DOMContentLoaded", function () {
         filterBereich.addEventListener("change", function (event) {
             const box = event.target;
             if (box.id === "ukategorie_alle" && box.checked) {
-                filterBereich.querySelectorAll("input[id^='ukategorie_']").forEach(function (kategorie) {
-                    if (kategorie !== box) kategorie.checked = false;
-                });
+                const katBoxen = filterBereich.querySelectorAll("input[id^='ukategorie_']");
+                for (let i = 0; i < katBoxen.length; i++) {
+                    if (katBoxen[i] !== box) katBoxen[i].checked = false;
+                }
             } else if (box.id.startsWith("ukategorie_") && box.checked) {
                 document.getElementById("ukategorie_alle").checked = false;
             }
@@ -45,9 +46,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     document.getElementById("filterAnwenden").addEventListener("click", wendeFilterAn);
     document.getElementById("filterZuruecksetzen").addEventListener("click", function () {
-        document.querySelectorAll(".filter input[type='checkbox']").forEach(function (box) {
-            box.checked = box.defaultChecked;
-        });
+        const alleBoxen = document.querySelectorAll(".filter input[type='checkbox']");
+        for (let i = 0; i < alleBoxen.length; i++) {
+            alleBoxen[i].checked = alleBoxen[i].defaultChecked;
+        }
         aktiverKategorieFilter = null;
         document.getElementById("diagrammFilterInfo").textContent = "Aktiver Kategoriefilter: keiner";
         document.getElementById("resetDiagrammFilterBtn").disabled = true;
@@ -58,10 +60,11 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function uebernehmeFilterauswahl() {
-    angewendeteFilter = Array.from(
-        document.querySelectorAll(".filter input[type='checkbox']:checked"),
-        box => box.id
-    );
+    const boxen = document.querySelectorAll(".filter input[type='checkbox']:checked");
+    angewendeteFilter = [];
+    for (let i = 0; i < boxen.length; i++) {
+        angewendeteFilter.push(boxen[i].id);
+    }
 }
 
 function wendeFilterAn() {
@@ -134,29 +137,40 @@ function baueFilterQuery() {
     return teile.join("&");
 }
 
-// Lädt Kennzahlen und Diagrammdaten per XMLHttpRequest von statistics.php
+// Lädt Kennzahlen, Diagramme, Tabelle und Karte über einen gemeinsamen Request
 function ladeStatistiken() {
     const query = baueFilterQuery();
     const url = encodeURI(query !== "" ? "statistics.php?" + query : "statistics.php");
-    const hinweis = document.getElementById("statistikHinweis");
-    hinweis.textContent = "Lade Statistiken...";
+    const tabHinweis = document.getElementById("tabelleHinweis");
+    if (tabHinweis) tabHinweis.textContent = "Lade Unfalldaten …";
 
     xhrStatistiken.open("GET", url, true);
     xhrStatistiken.onload = function () {
         if (xhrStatistiken.status === 200) {
             const daten = JSON.parse(xhrStatistiken.responseText);
             if (daten.error) {
-                hinweis.textContent = daten.error;
+                document.getElementById("statistikHinweis").textContent = daten.error;
+                if (typeof setzeTabellenStatus === "function") setzeTabellenStatus(daten.error);
                 return;
             }
             aktualisiereAnsicht(daten);
+            setTimeout(function () {
+                if (typeof aktualisiereTabelle === "function" && Array.isArray(daten.tabelle)) {
+                    aktualisiereTabelle(daten.tabelle, Number(daten.kennzahlen.gesamt));
+                }
+                if (typeof aktualisiereMarker === "function" && Array.isArray(daten.tabelle)) {
+                    aktualisiereMarker(daten.tabelle);
+                }
+            }, 0);
         } else {
-            hinweis.textContent = "Fehler beim Laden der Statistiken.";
+            document.getElementById("statistikHinweis").textContent = "Fehler beim Laden der Statistiken.";
+            if (typeof setzeTabellenStatus === "function") setzeTabellenStatus("Fehler beim Laden der Unfalldaten.");
             console.error("Request failed. Returned status of " + xhrStatistiken.status);
         }
     };
     xhrStatistiken.onerror = function () {
-        hinweis.textContent = "Fehler beim Laden der Statistiken.";
+        document.getElementById("statistikHinweis").textContent = "Fehler beim Laden der Statistiken.";
+        if (typeof setzeTabellenStatus === "function") setzeTabellenStatus("Fehler beim Laden der Unfalldaten.");
     };
     xhrStatistiken.send();
 }
