@@ -173,6 +173,17 @@
   padding: 10px;
 }
 
+.filter-aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-aktionen button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
 summary {
     cursor: pointer;
     padding: 10px;

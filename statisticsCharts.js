@@ -25,16 +25,50 @@ const ALLE_BOXEN = {
 let zeitChart = null;
 let kategorieChart = null;
 let aktiverKategorieFilter = null;
+let angewendeteFilter = [];
 let xhrStatistiken = new XMLHttpRequest();
 
 document.addEventListener("DOMContentLoaded", function () {
     erstelleDiagramme();
     const filterBereich = document.querySelector(".filter");
     if (filterBereich) {
-        filterBereich.addEventListener("change", ladeStatistiken);
+        filterBereich.addEventListener("change", function (event) {
+            const box = event.target;
+            if (box.id === "ukategorie_alle" && box.checked) {
+                filterBereich.querySelectorAll("input[id^='ukategorie_']").forEach(function (kategorie) {
+                    if (kategorie !== box) kategorie.checked = false;
+                });
+            } else if (box.id.startsWith("ukategorie_") && box.checked) {
+                document.getElementById("ukategorie_alle").checked = false;
+            }
+        });
     }
+    document.getElementById("filterAnwenden").addEventListener("click", wendeFilterAn);
+    document.getElementById("filterZuruecksetzen").addEventListener("click", function () {
+        document.querySelectorAll(".filter input[type='checkbox']").forEach(function (box) {
+            box.checked = box.defaultChecked;
+        });
+        aktiverKategorieFilter = null;
+        document.getElementById("diagrammFilterInfo").textContent = "Aktiver Kategoriefilter: keiner";
+        document.getElementById("resetDiagrammFilterBtn").disabled = true;
+        wendeFilterAn();
+    });
+    uebernehmeFilterauswahl();
     ladeStatistiken();
 });
+
+function uebernehmeFilterauswahl() {
+    angewendeteFilter = Array.from(
+        document.querySelectorAll(".filter input[type='checkbox']:checked"),
+        box => box.id
+    );
+}
+
+function wendeFilterAn() {
+    uebernehmeFilterauswahl();
+    ladeStatistiken();
+    document.dispatchEvent(new Event("filterAngewendet"));
+}
 
 // Erstellt beide Chart.js-Diagramme einmalig
 function erstelleDiagramme() {
@@ -65,16 +99,16 @@ function erstelleDiagramme() {
     });
 }
 
-// Liest alle aktiven Filter-Checkboxen aus und baut den GET-Querystring
+// Baut den GET-Querystring aus der zuletzt angewendeten Filterauswahl.
 function baueFilterQuery() {
     const filter = {
         jahr: [], monat: [], stunde: [], wochentag: [],
         ukategorie: [], utyp: [], uart: [], uland: [], verkehrsart: []
     };
-    const boxen = document.querySelectorAll(".filter input[type='checkbox']:checked");
+    const boxen = angewendeteFilter;
 
     for (let i = 0; i < boxen.length; i++) {
-        const id = boxen[i].id;
+        const id = boxen[i];
         if (id.endsWith("_jahre") && id !== "alles_jahre") filter.jahr.push(parseInt(id, 10));
         else if (id.startsWith("monat_")) filter.monat.push(parseInt(id.slice(6), 10));
         else if (id.startsWith("stunde_")) filter.stunde.push(parseInt(id.slice(7), 10));
@@ -91,8 +125,8 @@ function baueFilterQuery() {
         if (key === "ukategorie" && aktiverKategorieFilter !== null) {
             teile.push("ukategorie=" + aktiverKategorieFilter);
         } else {
-            const alleBox = ALLE_BOXEN[key] ? document.getElementById(ALLE_BOXEN[key]) : null;
-            if (filter[key].length > 0 && (!alleBox || !alleBox.checked)) {
+            const alleAusgewaehlt = angewendeteFilter.includes(ALLE_BOXEN[key]);
+            if (filter[key].length > 0 && !alleAusgewaehlt) {
                 teile.push(key + "=" + filter[key].join(","));
             }
         }

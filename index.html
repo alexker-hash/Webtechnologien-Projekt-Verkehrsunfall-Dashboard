@@ -111,7 +111,7 @@
                     <details>
                     <summary>Unfallkategorie / Unfallschwere</summary>
                     <div class="submenu">
-                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_alle">Alle Unfallkategorien</label>
+                        <label class="checkbox-row"><input type="checkbox" id="ukategorie_alle" checked>Alle Unfallkategorien</label>
                         <label class="checkbox-row"><input type="checkbox" id="ukategorie_1"> Unfall mit Getöteten</label>
                         <label class="checkbox-row"><input type="checkbox" id="ukategorie_2"> Unfall mit Schwerverletzten</label>
                         <label class="checkbox-row"><input type="checkbox" id="ukategorie_3"> Unfall mit Leichtverletzten</label>
@@ -213,9 +213,10 @@
                 </div>
             </details>
         </div>
-        
-        
-        
+        <div class="filter-aktionen">
+            <button type="button" id="filterAnwenden">Filter anwenden</button>
+            <button type="button" id="filterZuruecksetzen">Filter zurücksetzen</button>
+        </div>
     </div>
    <div class="karten-container">
     <div id="Map"></div>

@@ -3,11 +3,11 @@
 let tabellenAnfrage = null;
 
 document.addEventListener("DOMContentLoaded", function () {
-    document.querySelector(".filter").addEventListener("change", ladeTabellenDaten);
+    document.addEventListener("filterAngewendet", ladeTabellenDaten);
     ladeTabellenDaten();
 });
 
-// Die Diagramme bieten diesen Hook bereits an; ihre Datei bleibt unverändert.
+// Diagrammfilter aktualisieren auch die Tabelle und Karte.
 const bisherigerKategorieHook = window.onDiagrammKategorieChange;
 window.onDiagrammKategorieChange = function (kategorie) {
     if (typeof bisherigerKategorieHook === "function") {
